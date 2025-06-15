@@ -11,7 +11,7 @@ export interface AIPriceSuggestion {
 // This key will be exposed to anyone who inspects your site's code.
 // For production, use a backend proxy or serverless function to protect your key.
 // You can get a DeepSeek API key from https://platform.deepseek.com/
-const DEEPSEEK_API_KEY = "YOUR_DEEPSEEK_API_KEY_HERE";
+const DEEPSEEK_API_KEY = "sk-40db15a4cfb94b0ebd31dab4ea54dfda";
 
 export const getAiPriceSuggestion = async (
   productDescription: string,
