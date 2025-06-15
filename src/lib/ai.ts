@@ -1,3 +1,4 @@
+
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
@@ -86,8 +87,9 @@ You MUST reply ONLY with a valid JSON object. The structure depends on the 'prod
 2. **Local Market Research**: Consider local competitors, spending habits, and economic sentiment
 3. **Digital Adoption**: Factor in tech adoption rates, business culture, and price sensitivity
 4. **Competitive Benchmarking**: Reference similar tools in that market when possible
-5. **Plan Features**: Provide 2-4 compelling, market-relevant features per plan
-6. **Reasoning Format**: Write as if you are advising a SaaS founder in a WhatsApp message, not as a consultant. Be direct, clear, and keep it to a single, flowing paragraph following this style:
+5. **Market Ceiling Check**: After using PPP and the segment multiplier, always check current typical SaaS prices in the target country’s real market. In India, for example, most B2B SaaS tools rarely sell above ₹50,000–₹75,000/month, even for advanced features. If your calculation is above the real-world market ceiling, recommend a price within the common range, and explain the reasoning.
+6. **Plan Features**: Provide 2-4 compelling, market-relevant features per plan
+7. **Reasoning Format**: Write as if you are advising a SaaS founder in a WhatsApp message, not as a consultant. Be direct, clear, and keep it to a single, flowing paragraph following this style:
 
 "Considering South Korea's high tech adoption and competitive market, a slight adjustment to $12 for Basic and $20 for Premium aligns with local spending habits while maintaining value perception. Innovate to captivate Gen Z's attention in a tech-savvy landscape!"
 
