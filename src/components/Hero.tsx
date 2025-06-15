@@ -1,35 +1,46 @@
+
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion, Variants } from "framer-motion";
-import { Loader2 } from 'lucide-react';
+import { Loader2, ChevronsUpDown } from 'lucide-react';
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { countries, CountryData } from '@/data/countries';
 
 interface HeroProps {
-  onCalculate: (price: number, description: string) => void;
+  onCalculate: (price: number, description: string, countries: CountryData[]) => void;
   isLoading: boolean;
 }
 
 const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
+  const [selectedCountries, setSelectedCountries] = useState<CountryData[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const handleCalculateClick = () => {
     const priceValue = Number(price);
-    if (price.trim() === '' || isNaN(priceValue) || priceValue <= 0) {
-      setError("price");
-      setTimeout(() => setError(null), 500);
-      return;
-    }
     if (description.trim() === '') {
       setError("description");
       setTimeout(() => setError(null), 500);
       return;
     }
+    if (selectedCountries.length === 0) {
+      setError("countries");
+      setTimeout(() => setError(null), 500);
+      return;
+    }
+    if (price.trim() === '' || isNaN(priceValue) || priceValue <= 0) {
+      setError("price");
+      setTimeout(() => setError(null), 500);
+      return;
+    }
     
     setError(null);
-    onCalculate(priceValue, description);
+    onCalculate(priceValue, description, selectedCountries);
   };
 
   const shakeVariants: Variants = {
@@ -84,6 +95,46 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
               onChange={(e) => setDescription(e.target.value)}
               className="bg-white/5 border-white/20 text-white placeholder:text-gray-400 h-auto px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500"
             />
+          </motion.div>
+          <motion.div animate={error === 'countries' ? 'show' : 'hidden'} variants={shakeVariants}>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  role="combobox"
+                  className="w-full justify-between bg-white/5 border-white/20 text-white hover:bg-white/10 hover:text-white h-auto px-5 py-4 rounded-lg text-base"
+                >
+                  {selectedCountries.length > 0
+                    ? `${selectedCountries.length} countr${selectedCountries.length > 1 ? 'ies' : 'y'} selected`
+                    : "Select countries..."}
+                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-[--radix-popover-trigger-width] p-0 bg-background border-white/20 text-white backdrop-blur-lg">
+                <div className="p-2 space-y-1 max-h-60 overflow-y-auto">
+                  {countries.map((country) => (
+                    <div
+                      key={country.countryName}
+                      className="flex items-center space-x-2 p-2 rounded-md hover:bg-white/10"
+                    >
+                      <Checkbox
+                        id={country.countryName}
+                        checked={selectedCountries.some(c => c.countryName === country.countryName)}
+                        onCheckedChange={checked => {
+                            if (checked) {
+                                setSelectedCountries(prev => [...prev, country]);
+                            } else {
+                                setSelectedCountries(prev => prev.filter(c => c.countryName !== country.countryName));
+                            }
+                        }}
+                        className="border-white/50 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
+                      />
+                      <Label htmlFor={country.countryName} className="font-normal cursor-pointer w-full text-left">{country.countryName}</Label>
+                    </div>
+                  ))}
+                </div>
+              </PopoverContent>
+            </Popover>
           </motion.div>
           <div className="flex flex-row items-start gap-4">
             <motion.div className="w-full" animate={error === 'price' ? 'show' : 'hidden'} variants={shakeVariants}>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Results from "@/components/Results";
-import { countries, CountryData } from "@/data/countries";
+import { CountryData } from "@/data/countries";
 import { getAiPriceSuggestion } from "@/lib/ai";
 import { toast } from "sonner";
 
@@ -18,12 +18,12 @@ const Index = () => {
   const [results, setResults] = useState<CalculatedResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleCalculate = async (price: number, description: string) => {
+  const handleCalculate = async (price: number, description: string, selectedCountries: CountryData[]) => {
     setIsLoading(true);
     setShowResults(false);
     
     try {
-      const promises = countries.map(country => 
+      const promises = selectedCountries.map(country => 
         getAiPriceSuggestion(description, price, country.countryName)
           .then(suggestion => ({
             countryData: country,
