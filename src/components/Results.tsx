@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import ResultCard from './ResultCard';
@@ -31,7 +30,11 @@ const Results = ({ results }: { results: CalculatedResult[] }) => {
     >
       {results.map((result) => (
         <motion.div key={result.countryData.countryName} variants={itemVariants} className="w-full">
-          <ResultCard countryData={result.countryData} calculatedPrice={result.calculatedPrice} />
+          <ResultCard 
+            countryData={result.countryData} 
+            suggestedPrice={result.suggestedPrice}
+            reasoning={result.reasoning}
+          />
         </motion.div>
       ))}
     </motion.div>

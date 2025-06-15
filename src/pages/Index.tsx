@@ -4,29 +4,54 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Results from "@/components/Results";
 import { countries, CountryData } from "@/data/countries";
+import { getAiPriceSuggestion } from "@/lib/openai";
+import { toast } from "sonner";
 
 export interface CalculatedResult {
   countryData: CountryData;
-  calculatedPrice: number;
+  suggestedPrice: number;
+  reasoning: string;
 }
 
 const Index = () => {
   const [showResults, setShowResults] = useState(false);
   const [results, setResults] = useState<CalculatedResult[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleCalculate = (price: number) => {
-    const calculated = countries.map(country => ({
-      countryData: country,
-      calculatedPrice: price * country.pppRatio
-    }));
-    setResults(calculated);
-    setShowResults(true);
+  const handleCalculate = async (price: number, description: string, apiKey: string) => {
+    setIsLoading(true);
+    setShowResults(false);
+    
+    try {
+      const promises = countries.map(country => 
+        getAiPriceSuggestion(description, price, country.countryName, apiKey)
+          .then(suggestion => ({
+            countryData: country,
+            suggestedPrice: suggestion.suggested_price,
+            reasoning: suggestion.reasoning,
+          }))
+      );
+
+      const calculated = await Promise.all(promises);
+      
+      setResults(calculated);
+      setShowResults(true);
+    } catch (error) {
+      console.error(error);
+      if (error instanceof Error) {
+        toast.error(error.message);
+      } else {
+        toast.error("An unknown error occurred while fetching AI suggestions.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
     <div className="w-full min-h-screen flex flex-col items-center">
       <Header />
-      <Hero onCalculate={handleCalculate} />
+      <Hero onCalculate={handleCalculate} isLoading={isLoading} />
       {showResults && <Results results={results} />}
     </div>
   );
