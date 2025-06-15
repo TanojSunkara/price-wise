@@ -1,4 +1,3 @@
-
 import { toast } from "sonner";
 
 export interface AIPriceSuggestion {
@@ -18,10 +17,6 @@ export const getAiPriceSuggestion = async (
   basePrice: number,
   countryName: string,
 ): Promise<AIPriceSuggestion> => {
-  if (DEEPSEEK_API_KEY === "YOUR_DEEPSEEK_API_KEY_HERE" || !DEEPSEEK_API_KEY) {
-    throw new Error("Please replace the placeholder API key in src/lib/ai.ts with your actual DeepSeek API key.");
-  }
-  
   const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
     method: "POST",
     headers: {
