@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import ResultCard from './ResultCard';
-import { CalculatedResult } from '@/pages/Index';
+import { CalculatedResult } from '@/pages/PricingToolPage';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
