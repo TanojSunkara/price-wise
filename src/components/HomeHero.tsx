@@ -22,7 +22,7 @@ const HomeHero = () => {
           visible: {
             opacity: 1,
             transition: {
-              staggerChildren: 0.3,
+              staggerChildren: 0.2,
             },
           },
         }}
@@ -42,14 +42,32 @@ const HomeHero = () => {
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } },
           }}
+          className="font-playfair text-3xl md:text-4xl font-bold text-gray-200"
+        >
+          Stop guessing, start growing.
+        </motion.p>
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } },
+          }}
           className="max-w-2xl text-lg md:text-xl text-gray-300"
         >
-          PriceWise is your intelligent partner for setting the perfect price for your products across the globe. We analyze market data, purchasing power, and local economic factors to provide you with fair and competitive pricing strategies. Stop guessing, start growing.
+          PriceWise is your intelligent partner for setting the perfect price for your products across the globe. We analyze market data, purchasing power, and local economic factors to provide you with fair and competitive pricing strategies.
+        </motion.p>
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } },
+          }}
+          className="max-w-2xl text-md md:text-lg text-gray-400 italic"
+        >
+          Because fair pricing isn't the same everywhere. Global products deserve local pricing.
         </motion.p>
         <motion.div
           variants={{
             hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } },
           }}
         >
           <Button asChild size="lg" className="group bg-white text-black hover:bg-gray-200 transition-all duration-300 hover:scale-105">
