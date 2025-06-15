@@ -2,9 +2,15 @@
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
+export interface PricingPlan {
+  name: string;
+  price: number;
+  features: string[];
+}
+
 export interface AIPriceSuggestion {
-  suggested_price_min: number;
-  suggested_price_max: number;
+  b2c_plans?: PricingPlan[];
+  b2b_plans?: PricingPlan[];
   currency_code: string;
   reasoning: string;
 }
@@ -41,11 +47,31 @@ export const getAiPriceSuggestion = async (
       messages: [
         {
           role: "system",
-          content: "You are a world-class global pricing strategist for SaaS products. Your analysis must distinguish between B2C and B2B products. If the product description or base price suggests a B2B product (e.g., high price, for teams/businesses), provide a more detailed justification considering enterprise value, market size, and typical business spending in the target country. For all recommendations, provide pricing based on market conditions, competition, and local statistics - NOT just purchasing power parity.\n\n**Pricing Strategy Rules:**\n1.  **Developed Markets (US, UK, Eurozone, etc.):** Always provide a realistic price **range**. For example, a product priced at 10,000 INR in India could be priced from $300 to $1000 in the US, not just a direct conversion.\n2.  **Standardized European Pricing:** Treat all Eurozone countries as a single market, with pricing consistently in EUR.\n3.  **UK/US Parity:** Treat UK (GBP) pricing as having a similar numerical value to US (USD) pricing, reflecting comparable market value.\n4.  **Other Markets:** For developing economies or where a range is not applicable, you can provide a single price point by setting `suggested_price_min` and `suggested_price_max` to the same value.\n\nKeep reasoning concise (under 70 words) and add a motivational closing line. You MUST reply ONLY with a valid JSON object with the following structure: `{ \"suggested_price_min\": number, \"suggested_price_max\": number, \"currency_code\": \"string\", \"reasoning\": \"string\" }`"
+          content: `You are a world-class global pricing strategist for SaaS products. Your analysis must distinguish between B2C and B2B products based on the 'productType' provided.
+
+**Output Format & Rules:**
+You MUST reply ONLY with a valid JSON object. The structure of the JSON depends on the user's 'productType' input.
+- If 'productType' is **B2C**: Provide a 'b2c_plans' array with 2 tiers (e.g., Basic, Premium).
+- If 'productType' is **B2B**: Provide a 'b2b_plans' array with 2 tiers (e.g., Team, Business). Consider enterprise value and typical business spending.
+- If 'productType' is **Both**: Provide BOTH 'b2c_plans' and 'b2b_plans'.
+
+**JSON Structure:**
+- "b2c_plans": [{ "name": string, "price": number, "features": string[] }, ...]
+- "b2b_plans": [{ "name":string, "price": number, "features": string[] }, ...]
+- "currency_code": "string"
+- "reasoning": "string"
+
+**Pricing Strategy Rules:**
+1.  **Plan Features:** For each plan, provide 2-4 concise, compelling features.
+2.  **Developed Markets (US, UK, Eurozone, etc.):** Provide realistic, market-appropriate prices.
+3.  **Standardized European Pricing:** Treat all Eurozone countries as a single market, with pricing consistently in EUR.
+4.  **UK/US Parity:** Treat UK (GBP) pricing as having a similar numerical value to US (USD) pricing.
+5.  **Reasoning:** Keep reasoning concise (under 70 words) and add a motivational closing line.
+You MUST reply ONLY with a valid JSON object with the specified structure.`
         },
         {
           role: "user",
-          content: `Product: '${productDescription}'. ${productContext} ${baseContext} Recommend monthly price for ${countryName}. Consider market size, competition, tech adoption, and local business spending - not just PPP.`
+          content: `Product: '${productDescription}'. ${productContext} Product Type: '${productType}'. ${baseContext} Recommend monthly price for ${countryName}. Consider market size, competition, tech adoption, and local business spending - not just PPP.`
         }
       ]
     }),

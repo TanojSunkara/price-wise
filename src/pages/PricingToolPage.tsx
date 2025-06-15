@@ -4,14 +4,15 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Results from "@/components/Results";
 import { CountryData } from "@/data/countries";
-import { getAiPriceSuggestion } from "@/lib/ai";
+import { getAiPriceSuggestion, PricingPlan } from "@/lib/ai";
 import { toast } from "sonner";
 
 export interface CalculatedResult {
   countryData: CountryData;
-  suggestedPriceMin: number;
-  suggestedPriceMax: number;
+  b2c_plans?: PricingPlan[];
+  b2b_plans?: PricingPlan[];
   reasoning: string;
+  productType: string;
 }
 
 const Index = () => {
@@ -28,9 +29,10 @@ const Index = () => {
         getAiPriceSuggestion(description, price, country.countryName, baseCountryData, productCategory, productType)
           .then(suggestion => ({
             countryData: country,
-            suggestedPriceMin: suggestion.suggested_price_min,
-            suggestedPriceMax: suggestion.suggested_price_max,
+            b2c_plans: suggestion.b2c_plans,
+            b2b_plans: suggestion.b2b_plans,
             reasoning: suggestion.reasoning,
+            productType: productType,
           }))
       );
 
