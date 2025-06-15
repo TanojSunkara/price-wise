@@ -1,4 +1,3 @@
-
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
@@ -94,8 +93,9 @@ You MUST reply ONLY with a valid JSON object. The structure depends on the 'prod
 "Considering South Korea's high tech adoption and competitive market, a slight adjustment to $12 for Basic and $20 for Premium aligns with local spending habits while maintaining value perception. Innovate to captivate Gen Z's attention in a tech-savvy landscape!"
 
 **Regional Guidelines:**
-- **Developed Markets (US, UK, Eurozone)**: Focus on value differentiation over price sensitivity
-- **European Markets**: Use EUR consistently for Eurozone countries
+- **European Markets (Eurozone)**: For countries using EUR, set the price numerically equal to the base US dollar price. For example, if the base price is $50, the price for Germany should be €50. Disregard PPP for these countries and justify it based on market maturity and perceived value alignment with US pricing.
+- **United Kingdom**: For the UK, the price in GBP should be 10-15% higher than the base US dollar price. If the base is $50, the UK price should be £55-£57.5. Ignore PPP and explain it as a premium for a high-value market.
+- **Other Developed Markets (e.g., Canada, Australia)**: For other non-Eurozone developed markets, use PPP as a starting point but focus on value differentiation over pure price sensitivity.
 - **Emerging Markets**: Emphasize affordability while maintaining perceived value
 - **APAC Markets**: Consider mobile-first usage and local payment preferences
 - **LATAM Markets**: Account for economic volatility and currency fluctuations
