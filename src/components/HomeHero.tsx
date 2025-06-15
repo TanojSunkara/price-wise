@@ -42,15 +42,6 @@ const HomeHero = () => {
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } },
           }}
-          className="font-playfair text-3xl md:text-4xl font-bold text-gray-200"
-        >
-          Stop guessing, start growing.
-        </motion.p>
-        <motion.p
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } },
-          }}
           className="max-w-2xl text-lg md:text-xl text-gray-300"
         >
           PriceWise is your intelligent partner for setting the perfect price for your products across the globe. We analyze market data, purchasing power, and local economic factors to provide you with fair and competitive pricing strategies.
@@ -58,11 +49,20 @@ const HomeHero = () => {
         <motion.p
           variants={{
             hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } },
+          }}
+          className="text-xl md:text-2xl font-semibold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
+        >
+          Price locally, win globally.
+        </motion.p>
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } },
           }}
-          className="max-w-2xl text-md md:text-lg text-gray-400 italic"
+          className="font-playfair text-3xl md:text-4xl font-bold text-gray-200"
         >
-          Because fair pricing isn't the same everywhere. Global products deserve local pricing.
+          Stop guessing, start growing.
         </motion.p>
         <motion.div
           variants={{
@@ -70,7 +70,7 @@ const HomeHero = () => {
             visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } },
           }}
         >
-          <Button asChild size="lg" className="group bg-white text-black hover:bg-gray-200 transition-all duration-300 hover:scale-105">
+          <Button asChild size="lg" className="group bg-white text-black hover:bg-gray-200 transition-all duration-300 hover:scale-105 px-10 py-4 text-lg font-bold">
             <Link to="/tool">
               Try it Now
               <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
