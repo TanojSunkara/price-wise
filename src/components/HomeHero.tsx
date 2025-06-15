@@ -55,19 +55,10 @@ const HomeHero = () => {
         >
           Price locally, win globally.
         </motion.p>
-        <motion.p
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } },
-          }}
-          className="font-playfair text-3xl md:text-4xl font-bold text-gray-200"
-        >
-          Stop guessing, start growing.
-        </motion.p>
         <motion.div
           variants={{
             hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } },
           }}
         >
           <Button asChild size="lg" className="group bg-white text-black hover:bg-gray-200 transition-all duration-300 hover:scale-105 px-10 py-4 text-lg font-bold">
@@ -77,9 +68,19 @@ const HomeHero = () => {
             </Link>
           </Button>
         </motion.div>
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } },
+          }}
+          className="font-playfair text-3xl md:text-4xl font-bold text-gray-200"
+        >
+          Stop guessing, start growing.
+        </motion.p>
       </motion.div>
     </section>
   );
 };
 
 export default HomeHero;
+
