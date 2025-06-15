@@ -1,3 +1,4 @@
+
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
@@ -14,11 +15,19 @@ export interface AIPriceSuggestion {
   reasoning: string;
 }
 
-// IMPORTANT: Storing API keys in frontend code is a security risk.
-// This key will be exposed to anyone who inspects your site's code.
-// For production, use a backend proxy or serverless function to protect your key.
-// You can get a DeepSeek API key from https://platform.deepseek.com/
-const DEEPSEEK_API_KEY = "sk-40db15a4cfb94b0ebd31dab4ea54dfda";
+// Configuration for API key - can be easily changed for production
+const getApiKey = (): string => {
+  // First try to get from environment variable (for production)
+  const envKey = import.meta.env.VITE_DEEPSEEK_API_KEY;
+  if (envKey) {
+    return envKey;
+  }
+  
+  // Fallback to hardcoded key for testing/demo purposes
+  // SECURITY NOTE: This key will be visible in the browser's source code
+  // For production, set VITE_DEEPSEEK_API_KEY environment variable and remove this fallback
+  return "sk-40db15a4cfb94b0ebd31dab4ea54dfda";
+};
 
 export const getAiPriceSuggestion = async (
   productDescription: string,
@@ -47,7 +56,7 @@ export const getAiPriceSuggestion = async (
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+      Authorization: `Bearer ${getApiKey()}`,
     },
     body: JSON.stringify({
       model: "deepseek-chat",
@@ -86,7 +95,7 @@ You MUST reply ONLY with a valid JSON object. The structure depends on the 'prod
 2. **Local Market Research**: Consider local competitors, spending habits, and economic sentiment
 3. **Digital Adoption**: Factor in tech adoption rates, business culture, and price sensitivity
 4. **Competitive Benchmarking**: Reference similar tools in that market when possible
-5. **Market Ceiling Check**: After using PPP and the segment multiplier, always check current typical SaaS prices in the target country’s real market. In India, for example, most B2B SaaS tools rarely sell above ₹50,000–₹75,000/month, even for advanced features. If your calculation is above the real-world market ceiling, recommend a price within the common range, and explain the reasoning.
+5. **Market Ceiling Check**: After using PPP and the segment multiplier, always check current typical SaaS prices in the target country's real market. In India, for example, most B2B SaaS tools rarely sell above ₹50,000–₹75,000/month, even for advanced features. If your calculation is above the real-world market ceiling, recommend a price within the common range, and explain the reasoning.
 6. **Plan Features**: Provide 2-4 compelling, market-relevant features per plan
 7. **Reasoning Format**: Write as if you are advising a SaaS founder in a WhatsApp message, not as a consultant. Be direct, clear, and keep it to a single, flowing paragraph following this style:
 
