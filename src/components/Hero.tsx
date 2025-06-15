@@ -129,7 +129,10 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                         }}
                         className="border-white/50 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
                       />
-                      <Label htmlFor={country.countryName} className="font-normal cursor-pointer w-full text-left">{country.countryName}</Label>
+                      <Label htmlFor={country.countryName} className="font-normal cursor-pointer w-full text-left flex items-center gap-2">
+                        <span className="text-lg">{country.flag}</span>
+                        <span>{country.countryName}</span>
+                      </Label>
                     </div>
                   ))}
                 </div>
