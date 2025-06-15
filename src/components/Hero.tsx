@@ -27,7 +27,7 @@ const Hero: React.FC<HeroProps> = ({
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [productCategory, setProductCategory] = useState("");
-  const [productType, setProductType] = useState<"B2C" | "B2B" | "Both" | "">("");
+  const [productType, setProductType] = useState<"B2C" | "B2B" | "Teams" | "All" | "">("");
   const [selectedCountries, setSelectedCountries] = useState<CountryData[]>([]);
   const [baseCountry, setBaseCountry] = useState<CountryData | null>(null);
   const [inputCurrency, setInputCurrency] = useState<CountryData>(() => countries.find(c => c.countryName === 'United States')!);
@@ -243,19 +243,23 @@ const Hero: React.FC<HeroProps> = ({
             </motion.div>
             <motion.div className="w-1/2 flex flex-col" animate={error === 'type' ? 'show' : 'hidden'} variants={shakeVariants}>
               <Label className="text-white font-normal text-left block mb-2">Product Type</Label>
-              <div className="bg-white/5 border-white/20 text-white rounded-lg text-base h-full flex items-center justify-around px-5 py-2">
-                <RadioGroup value={productType} onValueChange={(value) => setProductType(value as any)} className="flex gap-x-3" disabled={isLoading || showResults}>
+              <div className="bg-white/5 border-white/20 text-white rounded-lg text-base h-full flex items-center justify-around px-2 py-2">
+                <RadioGroup value={productType} onValueChange={(value) => setProductType(value as any)} className="flex flex-wrap gap-x-3 justify-center" disabled={isLoading || showResults}>
                   <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="B2C" id="r1" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
-                    <Label htmlFor="r1" className="font-normal cursor-pointer text-sm">B2C</Label>
+                    <RadioGroupItem value="B2C" id="r-b2c" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r-b2c" className="font-normal cursor-pointer text-sm">B2C</Label>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="B2B" id="r2" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
-                    <Label htmlFor="r2" className="font-normal cursor-pointer text-sm">B2B</Label>
+                    <RadioGroupItem value="B2B" id="r-b2b" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r-b2b" className="font-normal cursor-pointer text-sm">B2B</Label>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="Both" id="r3" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
-                    <Label htmlFor="r3" className="font-normal cursor-pointer text-sm">Both</Label>
+                    <RadioGroupItem value="Teams" id="r-teams" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r-teams" className="font-normal cursor-pointer text-sm">Teams</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="All" id="r-all" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r-all" className="font-normal cursor-pointer text-sm">All</Label>
                   </div>
                 </RadioGroup>
               </div>

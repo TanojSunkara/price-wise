@@ -1,4 +1,3 @@
-
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
@@ -47,13 +46,15 @@ export const getAiPriceSuggestion = async (
       messages: [
         {
           role: "system",
-          content: `You are a world-class global pricing strategist for SaaS products. Your analysis must distinguish between B2C and B2B products based on the 'productType' provided.
+          content: `You are a world-class global pricing strategist for SaaS products. Your analysis must distinguish between different product types based on the 'productType' provided.
 
 **Output Format & Rules:**
 You MUST reply ONLY with a valid JSON object. The structure of the JSON depends on the user's 'productType' input.
 - If 'productType' is **B2C**: Provide a 'b2c_plans' array with 2 tiers (e.g., Basic, Premium).
-- If 'productType' is **B2B**: Provide a 'b2b_plans' array with 2 tiers (e.g., Team, Business). Consider enterprise value and typical business spending.
-- If 'productType' is **Both**: Provide BOTH 'b2c_plans' and 'b2b_plans'.
+- If 'productType' is **B2B**: This is for niche business software (e.g., for specific roles like designers). Provide a 'b2b_plans' array with 2 appropriate tiers.
+- If 'productType' is **Teams**: This is for broad, company-wide software (e.g., collaboration tools). Provide a 'b2b_plans' array with 2 tiers (e.g., Team, Business).
+- If 'productType' is **All**: This product serves both consumers and businesses. Provide BOTH 'b2c_plans' and 'b2b_plans' (use the 'Teams' model for B2B plans).
+
 
 **JSON Structure:**
 - "b2c_plans": [{ "name": string, "price": number, "features": string[] }, ...]
