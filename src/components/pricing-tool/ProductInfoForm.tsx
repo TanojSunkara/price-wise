@@ -30,16 +30,22 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
     isLoading,
     showResults
 }) => {
+    const MIN_WORDS = 80;
+    const wordCount = description.trim() === '' ? 0 : description.trim().split(/\s+/).length;
+
     return (
         <>
             <motion.div animate={error === 'description' ? 'show' : 'hidden'} variants={shakeVariants}>
                 <Textarea
-                    placeholder="Describe your product (e.g., AI project management tool for teams)"
+                    placeholder="Describe your product in at least 80 words (target audience, features, benefits)..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     className="bg-white/5 border-white/20 text-white placeholder:text-gray-400 px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500 h-auto"
                     disabled={isLoading || showResults}
                 />
+                <p className={`text-right text-sm mt-1 pr-1 ${wordCount < MIN_WORDS ? 'text-yellow-400' : 'text-green-400'}`}>
+                    {wordCount}/{MIN_WORDS} words
+                </p>
             </motion.div>
 
             <div className="flex w-full gap-4">

@@ -39,8 +39,10 @@ const Hero: React.FC<HeroProps> = ({
 
   const handleCalculateClick = () => {
     const priceValue = Number(price);
+    const MIN_WORDS = 80;
+    const wordCount = description.trim() === '' ? 0 : description.trim().split(/\s+/).length;
 
-    if (description.trim() === '') {
+    if (description.trim() === '' || wordCount < MIN_WORDS) {
       setError("description");
       setTimeout(() => setError(null), 500);
       return;
