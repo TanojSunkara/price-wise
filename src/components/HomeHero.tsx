@@ -26,7 +26,7 @@ const HomeHero = () => {
             },
           },
         }}
-        className="relative z-20 flex flex-col items-center gap-6 px-4"
+        className="relative z-20 flex flex-col items-center gap-6 px-4 pb-24"
       >
         <motion.h1
           variants={{
@@ -68,19 +68,20 @@ const HomeHero = () => {
             </Link>
           </Button>
         </motion.div>
-        <motion.p
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } },
-          }}
-          className="font-playfair text-3xl md:text-4xl font-bold text-gray-200"
-        >
-          Stop guessing, start growing.
-        </motion.p>
       </motion.div>
+      <motion.p
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } },
+        }}
+        className="absolute z-20 bottom-12 font-playfair text-3xl md:text-4xl font-bold text-gray-200"
+      >
+        Stop guessing, start growing.
+      </motion.p>
     </section>
   );
 };
 
 export default HomeHero;
-

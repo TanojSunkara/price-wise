@@ -1,4 +1,3 @@
-
 export interface CountryData {
   countryName: string;
   currencySymbol: string;
@@ -113,7 +112,6 @@ export const countries: CountryData[] = [
   { countryName: 'Brunei', currencySymbol: '$', pppRatio: 1.35, currencyCode: 'BND', flag: '🇧🇳' },
   { countryName: 'Mongolia', currencySymbol: '₮', pppRatio: 2850.0, currencyCode: 'MNT', flag: '🇲🇳' },
   { countryName: 'Armenia', currencySymbol: '֏', pppRatio: 480.0, currencyCode: 'AMD', flag: '🇦🇲' },
-  { countryName: 'Jamaica', currencySymbol: '$', pppRatio: 145.0, currencyCode: 'JMD', flag: '🇯🇲' },
   { countryName: 'Madagascar', currencySymbol: 'Ar', pppRatio: 4200.0, currencyCode: 'MGA', flag: '🇲🇬' },
   { countryName: 'North Macedonia', currencySymbol: 'ден', pppRatio: 52.0, currencyCode: 'MKD', flag: '🇲🇰' },
   { countryName: 'Namibia', currencySymbol: '$', pppRatio: 15.0, currencyCode: 'NAD', flag: '🇳🇦' },
