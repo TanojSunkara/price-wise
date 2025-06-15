@@ -2,13 +2,7 @@
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import ResultCard from './ResultCard';
-
-const resultsData = [
-  { country: 'India', price: '₹2,100 / mo' },
-  { country: 'Brazil', price: 'R$125 / mo' },
-  { country: 'United Kingdom', price: '£20 / mo' },
-  { country: 'Japan', price: '¥3,500 / mo' },
-];
+import { CalculatedResult } from '@/pages/Index';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -25,7 +19,7 @@ const itemVariants: Variants = {
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } },
 };
 
-const Results = () => {
+const Results = ({ results }: { results: CalculatedResult[] }) => {
   return (
     <motion.div
       className="w-full max-w-3xl px-4 flex flex-col items-center gap-6"
@@ -35,9 +29,9 @@ const Results = () => {
       animate="show"
       layout
     >
-      {resultsData.map((result) => (
-        <motion.div key={result.country} variants={itemVariants} className="w-full">
-          <ResultCard country={result.country} price={result.price} />
+      {results.map((result) => (
+        <motion.div key={result.countryData.countryName} variants={itemVariants} className="w-full">
+          <ResultCard countryData={result.countryData} calculatedPrice={result.calculatedPrice} />
         </motion.div>
       ))}
     </motion.div>
