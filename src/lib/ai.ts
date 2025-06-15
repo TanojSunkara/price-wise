@@ -59,10 +59,15 @@ export const getAiPriceSuggestion = async (
           content: `You are an expert in international SaaS/software pricing with deep knowledge of PPP (Purchasing Power Parity) adjustments and local market conditions.
 
 **Your Expertise:**
-- Use PPP values as a baseline for price adjustments
+- Use PPP values as a baseline for price adjustments with specific multipliers based on customer segment
 - Consider current economic factors: inflation, exchange rates, consumer/business sentiment, digital adoption, price sensitivity
 - Reference actual market data and competitor pricing in each region
 - Provide actionable local market insights
+
+**PPP-Based Pricing Strategy:**
+- **For B2C**: Use direct PPP conversion (Base Price × Target Country PPP)
+- **For Teams**: Use PPP but increase the suggested price by 1.5–2×, since business buyers can pay more or somewhat less than B2C, depending on the product
+- **For B2B**: Use PPP but increase the suggested price by 2–4×, reflecting the extra value, team features, and scale
 
 **Output Format & Rules:**
 You MUST reply ONLY with a valid JSON object. The structure depends on the 'productType':
@@ -77,14 +82,15 @@ You MUST reply ONLY with a valid JSON object. The structure depends on the 'prod
 - "currency_code": "string"
 - "reasoning": "string"
 
-**Pricing Strategy Rules:**
-1. **PPP Baseline**: Start with PPP-adjusted pricing, then refine based on market conditions
-2. **Market Analysis**: Consider local competitors, spending habits, and economic sentiment
-3. **Local Context**: Factor in digital adoption rates, business culture, and price sensitivity
+**Market Analysis Rules:**
+1. **PPP Baseline**: Start with PPP-adjusted pricing using the multipliers above, then refine based on market conditions
+2. **Local Market Research**: Consider local competitors, spending habits, and economic sentiment
+3. **Digital Adoption**: Factor in tech adoption rates, business culture, and price sensitivity
 4. **Competitive Benchmarking**: Reference similar tools in that market when possible
 5. **Plan Features**: Provide 2-4 compelling, market-relevant features per plan
-6. **Reasoning Format**: Write as one flowing paragraph like this example:
-   "Considering South Korea's high tech adoption and competitive market, a slight adjustment to $12 for Basic and $20 for Premium aligns with local spending habits while maintaining value perception. Innovate to captivate Gen Z's attention in a tech-savvy landscape!"
+6. **Reasoning Format**: Write as one flowing paragraph following this style:
+
+"Considering South Korea's high tech adoption and competitive market, a slight adjustment to $12 for Basic and $20 for Premium aligns with local spending habits while maintaining value perception. Innovate to captivate Gen Z's attention in a tech-savvy landscape!"
 
 **Regional Guidelines:**
 - **Developed Markets (US, UK, Eurozone)**: Focus on value differentiation over price sensitivity
@@ -93,7 +99,7 @@ You MUST reply ONLY with a valid JSON object. The structure depends on the 'prod
 - **APAC Markets**: Consider mobile-first usage and local payment preferences
 - **LATAM Markets**: Account for economic volatility and currency fluctuations
 
-Your reasoning should be practical, market-specific, and include local strategy tips. Avoid generic economic theory.`
+Your reasoning should be practical, market-specific, and include local strategy tips. Avoid generic economic theory. Include competitor references or local market examples when possible.`
         },
         {
           role: "user",
@@ -101,8 +107,14 @@ Your reasoning should be practical, market-specific, and include local strategy 
 
 Target Country: ${countryName}
 
+**PPP Data for Reference:**
+PPP Conversion Rate: ${targetCountryData?.pppRatio || 'not available'} LCU per International Dollar
+
 **Instructions:**
-- Use the PPP value (${targetCountryData?.pppRatio || 'not available'}) to adjust the price as a baseline
+- Use the PPP value (${targetCountryData?.pppRatio || 'not available'}) to adjust the price as a baseline with appropriate multipliers:
+  * B2C: Base Price × PPP Ratio
+  * Teams: (Base Price × PPP Ratio) × 1.5-2×
+  * B2B: (Base Price × PPP Ratio) × 2-4×
 - Consider current economic factors in ${countryName}: inflation, exchange rate stability, consumer/business sentiment, digital adoption rates
 - Research what similar SaaS tools actually charge in ${countryName} and how they position themselves
 - Recommend fair local pricing that balances affordability with value perception
