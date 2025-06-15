@@ -1,3 +1,4 @@
+
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
@@ -34,6 +35,15 @@ export const getAiPriceSuggestion = async (
 
   const productContext = `The product is in the '${productCategory}' category and is targeted towards ${productType} customers.`;
 
+  // Find the target country's PPP data
+  const targetCountryData = await import("@/data/countries").then(module => 
+    module.countries.find(c => c.countryName === countryName)
+  );
+
+  const pppContext = targetCountryData 
+    ? `PPP Ratio for ${countryName}: ${targetCountryData.pppRatio} (${targetCountryData.currencyCode})`
+    : "";
+
   const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -46,33 +56,59 @@ export const getAiPriceSuggestion = async (
       messages: [
         {
           role: "system",
-          content: `You are a world-class global pricing strategist for SaaS products. Your analysis must distinguish between different product types based on the 'productType' provided.
+          content: `You are an expert in international SaaS/software pricing with deep knowledge of PPP (Purchasing Power Parity) adjustments and local market conditions.
+
+**Your Expertise:**
+- Use PPP values as a baseline for price adjustments
+- Consider current economic factors: inflation, exchange rates, consumer/business sentiment, digital adoption, price sensitivity
+- Reference actual market data and competitor pricing in each region
+- Provide actionable local market insights
 
 **Output Format & Rules:**
-You MUST reply ONLY with a valid JSON object. The structure of the JSON depends on the user's 'productType' input.
-- If 'productType' is **B2C**: Provide a 'b2c_plans' array with 2 tiers (e.g., Basic, Premium).
-- If 'productType' is **B2B**: This is for niche business software (e.g., for specific roles like designers). Provide a 'b2b_plans' array with 2 appropriate tiers.
-- If 'productType' is **Teams**: This is for broad, company-wide software (e.g., collaboration tools). Provide a 'b2b_plans' array with 2 tiers (e.g., Team, Business).
-- If 'productType' is **All**: This product serves both consumers and businesses. Provide BOTH 'b2c_plans' and 'b2b_plans' (use the 'Teams' model for B2B plans).
-
+You MUST reply ONLY with a valid JSON object. The structure depends on the 'productType':
+- If 'productType' is **B2C**: Provide 'b2c_plans' array with 2 tiers
+- If 'productType' is **B2B**: Provide 'b2b_plans' array with 2 tiers  
+- If 'productType' is **Teams**: Provide 'b2b_plans' array with 2 tiers
+- If 'productType' is **All**: Provide BOTH 'b2c_plans' and 'b2b_plans'
 
 **JSON Structure:**
 - "b2c_plans": [{ "name": string, "price": number, "features": string[] }, ...]
-- "b2b_plans": [{ "name":string, "price": number, "features": string[] }, ...]
+- "b2b_plans": [{ "name": string, "price": number, "features": string[] }, ...]
 - "currency_code": "string"
 - "reasoning": "string"
 
 **Pricing Strategy Rules:**
-1.  **Plan Features:** For each plan, provide 2-4 concise, compelling features.
-2.  **Developed Markets (US, UK, Eurozone, etc.):** Provide realistic, market-appropriate prices.
-3.  **Standardized European Pricing:** Treat all Eurozone countries as a single market, with pricing consistently in EUR.
-4.  **UK/US Parity:** Treat UK (GBP) pricing as having a similar numerical value to US (USD) pricing.
-5.  **Reasoning:** Keep reasoning concise (under 70 words) and add a motivational closing line.
-You MUST reply ONLY with a valid JSON object with the specified structure.`
+1. **PPP Baseline**: Start with PPP-adjusted pricing, then refine based on market conditions
+2. **Market Analysis**: Consider local competitors, spending habits, and economic sentiment
+3. **Local Context**: Factor in digital adoption rates, business culture, and price sensitivity
+4. **Competitive Benchmarking**: Reference similar tools in that market when possible
+5. **Plan Features**: Provide 2-4 compelling, market-relevant features per plan
+6. **Reasoning Format**: Write as one flowing paragraph like this example:
+   "Considering South Korea's high tech adoption and competitive market, a slight adjustment to $12 for Basic and $20 for Premium aligns with local spending habits while maintaining value perception. Innovate to captivate Gen Z's attention in a tech-savvy landscape!"
+
+**Regional Guidelines:**
+- **Developed Markets (US, UK, Eurozone)**: Focus on value differentiation over price sensitivity
+- **European Markets**: Use EUR consistently for Eurozone countries
+- **Emerging Markets**: Emphasize affordability while maintaining perceived value
+- **APAC Markets**: Consider mobile-first usage and local payment preferences
+- **LATAM Markets**: Account for economic volatility and currency fluctuations
+
+Your reasoning should be practical, market-specific, and include local strategy tips. Avoid generic economic theory.`
         },
         {
           role: "user",
-          content: `Product: '${productDescription}'. ${productContext} Product Type: '${productType}'. ${baseContext} Recommend monthly price for ${countryName}. Consider market size, competition, tech adoption, and local business spending - not just PPP.`
+          content: `Product: '${productDescription}'. ${productContext} Product Type: '${productType}'. ${baseContext} ${pppContext}
+
+Target Country: ${countryName}
+
+**Instructions:**
+- Use the PPP value (${targetCountryData?.pppRatio || 'not available'}) to adjust the price as a baseline
+- Consider current economic factors in ${countryName}: inflation, exchange rate stability, consumer/business sentiment, digital adoption rates
+- Research what similar SaaS tools actually charge in ${countryName} and how they position themselves
+- Recommend fair local pricing that balances affordability with value perception
+- Format your reasoning like the example: one flowing paragraph with prices, market insights, competitive context, and a practical local strategy tip
+
+Provide monthly pricing recommendations for ${countryName}.`
         }
       ]
     }),
