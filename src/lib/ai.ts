@@ -1,5 +1,6 @@
 
 import { toast } from "sonner";
+import { CountryData } from "@/data/countries";
 
 export interface AIPriceSuggestion {
   suggested_price: number;
@@ -17,10 +18,10 @@ export const getAiPriceSuggestion = async (
   productDescription: string,
   basePrice: number,
   countryName: string,
-  baseCountry?: string,
+  baseCountryData?: CountryData,
 ): Promise<AIPriceSuggestion> => {
-  const baseContext = baseCountry 
-    ? `The base price is $${basePrice} per month in ${baseCountry}.`
+  const baseContext = baseCountryData 
+    ? `The base price is ${baseCountryData.currencySymbol}${basePrice} (${baseCountryData.currencyCode}) per month in ${baseCountryData.countryName}.`
     : `The base price in the US is $${basePrice} per month.`;
 
   const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
@@ -35,7 +36,7 @@ export const getAiPriceSuggestion = async (
       messages: [
         {
           role: "system",
-          content: "You are a world-class global pricing strategist for SaaS products. Provide pricing recommendations based on market conditions, competition, and local statistics - NOT just purchasing power parity. Include competitor analysis if relevant competitors exist in that market. Keep reasoning under 50 words and add a motivational closing line like 'Perfect market for expansion!' or similar. You MUST reply ONLY with a valid JSON object containing 'suggested_price' (as a number), 'currency_code' (as text), and 'reasoning' (as text under 50 words)."
+          content: "You are a world-class global pricing strategist for SaaS products. Your analysis must distinguish between B2C and B2B products. If the product description or base price suggests a B2B product (e.g., high price, for teams/businesses), provide a more detailed justification considering enterprise value, market size, and typical business spending in the target country. For all recommendations, provide pricing based on market conditions, competition, and local statistics - NOT just purchasing power parity. Include competitor analysis if relevant. Keep reasoning concise (under 70 words) and add a motivational closing line. You MUST reply ONLY with a valid JSON object containing 'suggested_price' (as a number), 'currency_code' (as text), and 'reasoning' (as text)."
         },
         {
           role: "user",

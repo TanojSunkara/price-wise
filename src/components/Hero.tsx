@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { countries, CountryData } from '@/data/countries';
 
 interface HeroProps {
-  onCalculate: (price: number, description: string, countries: CountryData[], baseCountry?: string) => void;
+  onCalculate: (price: number, description: string, countries: CountryData[], baseCountryData?: CountryData) => void;
   isLoading: boolean;
 }
 
@@ -99,15 +99,11 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
     
     setError(null);
     
-    let effectiveBaseCountryName: string | undefined;
-    if (baseCountry) {
-        effectiveBaseCountryName = baseCountry.countryName;
-    } else {
-        const representativeCountry = countries.find(c => c.currencyCode === inputCurrency.currencyCode);
-        effectiveBaseCountryName = representativeCountry?.countryName;
-    }
+    // If a specific base country is chosen, use it.
+    // Otherwise, use a representative country for the selected currency.
+    const baseCountryData = baseCountry ?? countries.find(c => c.currencyCode === inputCurrency.currencyCode)!;
 
-    onCalculate(priceValue, description, selectedCountries, effectiveBaseCountryName);
+    onCalculate(priceValue, description, selectedCountries, baseCountryData);
   };
 
   const handleSelectAll = () => {
