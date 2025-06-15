@@ -1,3 +1,4 @@
+
 import { toast } from "sonner";
 
 export interface AIPriceSuggestion {
@@ -16,7 +17,12 @@ export const getAiPriceSuggestion = async (
   productDescription: string,
   basePrice: number,
   countryName: string,
+  baseCountry?: string,
 ): Promise<AIPriceSuggestion> => {
+  const baseContext = baseCountry 
+    ? `The base price is $${basePrice} per month in ${baseCountry}.`
+    : `The base price in the US is $${basePrice} per month.`;
+
   const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -29,11 +35,11 @@ export const getAiPriceSuggestion = async (
       messages: [
         {
           role: "system",
-          content: "You are a world-class global pricing strategist for SaaS products. Your task is to provide an expert price recommendation for a specific country. You must consider the user's product description, their base US price, the target country's purchasing power parity (PPP), typical software prices in that market, and local economic conditions. You MUST reply ONLY with a valid JSON object containing 'suggested_price' (as a number), 'currency_code' (as text), and a brief 'reasoning' (as text)."
+          content: "You are a world-class global pricing strategist for SaaS products. Provide pricing recommendations based on market conditions, competition, and local statistics - NOT just purchasing power parity. Include competitor analysis if relevant competitors exist in that market. Keep reasoning under 50 words and add a motivational closing line like 'Perfect market for expansion!' or similar. You MUST reply ONLY with a valid JSON object containing 'suggested_price' (as a number), 'currency_code' (as text), and 'reasoning' (as text under 50 words)."
         },
         {
           role: "user",
-          content: `My product is a '${productDescription}'. The base price in the US is $${basePrice} per month. Please provide the recommended monthly price for the country: ${countryName}.`
+          content: `Product: '${productDescription}'. ${baseContext} Recommend monthly price for ${countryName}. Consider market size, competition, tech adoption, and local business spending - not just PPP.`
         }
       ]
     }),

@@ -18,13 +18,13 @@ const Index = () => {
   const [results, setResults] = useState<CalculatedResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleCalculate = async (price: number, description: string, selectedCountries: CountryData[]) => {
+  const handleCalculate = async (price: number, description: string, selectedCountries: CountryData[], baseCountry?: string) => {
     setIsLoading(true);
     setShowResults(false);
     
     try {
       const promises = selectedCountries.map(country => 
-        getAiPriceSuggestion(description, price, country.countryName)
+        getAiPriceSuggestion(description, price, country.countryName, baseCountry)
           .then(suggestion => ({
             countryData: country,
             suggestedPrice: suggestion.suggested_price,
