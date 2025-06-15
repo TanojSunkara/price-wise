@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -26,16 +26,26 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
   const [baseCountrySearchTerm, setBaseCountrySearchTerm] = useState("");
   const [currencySearchTerm, setCurrencySearchTerm] = useState("");
 
+  useEffect(() => {
+    if (baseCountry) {
+      setSelectedCountries(prev => prev.filter(c => c.countryName !== baseCountry.countryName));
+    }
+  }, [baseCountry]);
+
   const filteredCountries = useMemo(() => {
-    if (!searchTerm.trim()) return countries;
+    const countriesWithoutBase = baseCountry
+      ? countries.filter(c => c.countryName !== baseCountry.countryName)
+      : countries;
+
+    if (!searchTerm.trim()) return countriesWithoutBase;
     
     const term = searchTerm.toLowerCase();
-    return countries.filter(country => 
+    return countriesWithoutBase.filter(country => 
       country.countryName.toLowerCase().includes(term) ||
       country.currencyCode.toLowerCase().includes(term) ||
       country.currencySymbol.toLowerCase().includes(term)
     );
-  }, [searchTerm]);
+  }, [searchTerm, baseCountry]);
 
   const filteredBaseCountries = useMemo(() => {
     if (!baseCountrySearchTerm.trim()) return countries;
@@ -323,7 +333,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                             className="border-white/50 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
                           />
                           <Label htmlFor={country.countryName} className={`font-normal cursor-pointer w-full text-left flex items-center gap-2 ${isDisabled ? 'cursor-not-allowed' : ''}`}>
-                            <span className="text-lg">{country.flag}</span>
+                            <span className="text-lg mr-2">{country.flag}</span>
                             <span className="flex-1">{country.countryName}</span>
                             <span className="text-xs text-gray-400">{country.currencyCode}</span>
                           </Label>
@@ -350,7 +360,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                             <p>
                                 {baseCountry
                                 ? `You are setting the price in ${baseCountry.currencyCode} for ${baseCountry.countryName}.`
-                                : `Enter an estimated price. We'll use ${inputCurrency.currencyCode} as the reference for our AI.`}
+                                : `Enter an estimated price. We'll use ${inputCurrency.currencyCode} as a reference for our pricing.`}
                             </p>
                         </TooltipContent>
                     </Tooltip>
