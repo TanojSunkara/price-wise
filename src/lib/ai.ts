@@ -1,4 +1,3 @@
-
 import { toast } from "sonner";
 import { CountryData } from "@/data/countries";
 
@@ -66,15 +65,15 @@ export const getAiPriceSuggestion = async (
 
 **PPP-Based Pricing Strategy:**
 - **For B2C**: Use direct PPP conversion (Base Price × Target Country PPP)
-- **For B2B Individual**: Use PPP but increase the suggested price by 1.5–2×, since business buyers can pay more
-- **For B2B Teams**: Use PPP but increase the suggested price by 2–4×, reflecting the extra value, team features, and scale
+- **For Teams**: Use PPP but increase the suggested price by 1.5–2×, as business buyers can pay more.
+- **For B2B**: Use PPP but increase the suggested price by 2–4×, reflecting extra value and scale for larger enterprises.
 
 **Output Format & Rules:**
 You MUST reply ONLY with a valid JSON object. The structure depends on the 'productType':
-- If 'productType' is **B2C**: Provide 'b2c_plans' array with 2 tiers
-- If 'productType' is **B2B**: Provide 'b2b_plans' array with 2 tiers  
-- If 'productType' is **Teams**: Provide 'b2b_plans' array with 2 tiers
-- If 'productType' is **All**: Provide BOTH 'b2c_plans' and 'b2b_plans'
+- If 'productType' is **B2C**: Provide 'b2c_plans' array with 2 tiers.
+- If 'productType' is **B2B**: Provide 'b2b_plans' array with only ONE tier (e.g., 'Enterprise Plan').
+- If 'productType' is **Teams**: Provide 'b2b_plans' array with only ONE tier (e.g., 'Team Plan').
+- If 'productType' is **All**: Provide 'b2c_plans' (2 tiers) and 'b2b_plans' (one 'Team Plan' and one 'Enterprise' plan).
 
 **JSON Structure:**
 - "b2c_plans": [{ "name": string, "price": number, "features": string[] }, ...]
@@ -113,8 +112,8 @@ PPP Conversion Rate: ${targetCountryData?.pppRatio || 'not available'} LCU per I
 **Instructions:**
 - Use the PPP value (${targetCountryData?.pppRatio || 'not available'}) to adjust the price as a baseline with appropriate multipliers:
   * B2C: Base Price × PPP Ratio
-  * B2B Individual: (Base Price × PPP Ratio) × 1.5-2×
-  * B2B Teams: (Base Price × PPP Ratio) × 2-4×
+  * Teams: (Base Price × PPP Ratio) × 1.5-2×
+  * B2B: (Base Price × PPP Ratio) × 2-4×
 - Consider current economic factors in ${countryName}: inflation, exchange rate stability, consumer/business sentiment, digital adoption rates
 - Research what similar SaaS tools actually charge in ${countryName} and how they position themselves
 - Recommend fair local pricing that balances affordability with value perception
