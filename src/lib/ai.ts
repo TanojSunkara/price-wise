@@ -1,24 +1,35 @@
 
+import { toast } from "sonner";
+
 export interface AIPriceSuggestion {
   suggested_price: number;
   currency_code: string;
   reasoning: string;
 }
 
+// IMPORTANT: Storing API keys in frontend code is a security risk.
+// This key will be exposed to anyone who inspects your site's code.
+// For production, use a backend proxy or serverless function to protect your key.
+// You can get a DeepSeek API key from https://platform.deepseek.com/
+const DEEPSEEK_API_KEY = "YOUR_DEEPSEEK_API_KEY_HERE";
+
 export const getAiPriceSuggestion = async (
   productDescription: string,
   basePrice: number,
   countryName: string,
-  apiKey: string
 ): Promise<AIPriceSuggestion> => {
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+  if (DEEPSEEK_API_KEY === "YOUR_DEEPSEEK_API_KEY_HERE" || !DEEPSEEK_API_KEY) {
+    throw new Error("Please replace the placeholder API key in src/lib/ai.ts with your actual DeepSeek API key.");
+  }
+  
+  const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-4-turbo",
+      model: "deepseek-chat",
       response_format: { type: "json_object" },
       messages: [
         {
@@ -35,9 +46,18 @@ export const getAiPriceSuggestion = async (
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(errorData.error.message || "Failed to fetch AI suggestion.");
+    console.error("DeepSeek API Error:", errorData);
+    throw new Error(errorData.error?.message || "Failed to fetch AI suggestion from DeepSeek.");
   }
 
   const data = await response.json();
-  return JSON.parse(data.choices[0].message.content);
+  if (typeof data.choices[0].message.content === 'string') {
+    try {
+      return JSON.parse(data.choices[0].message.content);
+    } catch (e) {
+      console.error("Failed to parse JSON response from AI:", data.choices[0].message.content);
+      throw new Error("AI returned invalid JSON format.");
+    }
+  }
+  return data.choices[0].message.content;
 };

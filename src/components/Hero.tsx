@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,14 +6,13 @@ import { motion, Variants } from "framer-motion";
 import { Loader2 } from 'lucide-react';
 
 interface HeroProps {
-  onCalculate: (price: number, description: string, apiKey: string) => void;
+  onCalculate: (price: number, description: string) => void;
   isLoading: boolean;
 }
 
 const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
-  const [apiKey, setApiKey] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const handleCalculateClick = () => {
@@ -29,14 +27,9 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
       setTimeout(() => setError(null), 500);
       return;
     }
-    if (apiKey.trim() === '') {
-      setError("apiKey");
-      setTimeout(() => setError(null), 500);
-      return;
-    }
     
     setError(null);
-    onCalculate(priceValue, description, apiKey);
+    onCalculate(priceValue, description);
   };
 
   const shakeVariants: Variants = {
@@ -93,7 +86,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
             />
           </motion.div>
           <div className="flex flex-row items-start gap-4">
-            <motion.div className="flex-grow" animate={error === 'price' ? 'show' : 'hidden'} variants={shakeVariants}>
+            <motion.div className="w-full" animate={error === 'price' ? 'show' : 'hidden'} variants={shakeVariants}>
               <Input
                 type="text"
                 placeholder="Enter USD Price"
@@ -104,15 +97,6 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                     setPrice(value);
                   }
                 }}
-                className="w-full bg-white/5 border-white/20 text-white placeholder:text-gray-400 h-auto px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500"
-              />
-            </motion.div>
-            <motion.div className="flex-grow" animate={error === 'apiKey' ? 'show' : 'hidden'} variants={shakeVariants}>
-               <Input
-                type="password"
-                placeholder="OpenAI API Key"
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
                 className="w-full bg-white/5 border-white/20 text-white placeholder:text-gray-400 h-auto px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500"
               />
             </motion.div>

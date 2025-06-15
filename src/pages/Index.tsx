@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Results from "@/components/Results";
 import { countries, CountryData } from "@/data/countries";
-import { getAiPriceSuggestion } from "@/lib/openai";
+import { getAiPriceSuggestion } from "@/lib/ai";
 import { toast } from "sonner";
 
 export interface CalculatedResult {
@@ -18,13 +18,13 @@ const Index = () => {
   const [results, setResults] = useState<CalculatedResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleCalculate = async (price: number, description: string, apiKey: string) => {
+  const handleCalculate = async (price: number, description: string) => {
     setIsLoading(true);
     setShowResults(false);
     
     try {
       const promises = countries.map(country => 
-        getAiPriceSuggestion(description, price, country.countryName, apiKey)
+        getAiPriceSuggestion(description, price, country.countryName)
           .then(suggestion => ({
             countryData: country,
             suggestedPrice: suggestion.suggested_price,
