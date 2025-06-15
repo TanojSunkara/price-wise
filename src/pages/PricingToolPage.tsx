@@ -9,7 +9,8 @@ import { toast } from "sonner";
 
 export interface CalculatedResult {
   countryData: CountryData;
-  suggestedPrice: number;
+  suggestedPriceMin: number;
+  suggestedPriceMax: number;
   reasoning: string;
 }
 
@@ -27,7 +28,8 @@ const Index = () => {
         getAiPriceSuggestion(description, price, country.countryName, baseCountryData)
           .then(suggestion => ({
             countryData: country,
-            suggestedPrice: suggestion.suggested_price,
+            suggestedPriceMin: suggestion.suggested_price_min,
+            suggestedPriceMax: suggestion.suggested_price_max,
             reasoning: suggestion.reasoning,
           }))
       );

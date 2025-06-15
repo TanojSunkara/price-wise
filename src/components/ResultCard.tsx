@@ -5,12 +5,18 @@ import { CountryData } from '@/data/countries';
 
 interface ResultCardProps {
   countryData: CountryData;
-  suggestedPrice: number;
+  suggestedPriceMin: number;
+  suggestedPriceMax: number;
   reasoning: string;
 }
 
-const ResultCard: React.FC<ResultCardProps> = ({ countryData, suggestedPrice, reasoning }) => {
-  const finalPrice = `${countryData.currencySymbol}${Math.round(suggestedPrice).toLocaleString('en')} / mo`;
+const ResultCard: React.FC<ResultCardProps> = ({ countryData, suggestedPriceMin, suggestedPriceMax, reasoning }) => {
+  const roundedMin = Math.round(suggestedPriceMin).toLocaleString('en');
+  const roundedMax = Math.round(suggestedPriceMax).toLocaleString('en');
+
+  const finalPrice = (suggestedPriceMin === suggestedPriceMax)
+    ? `${countryData.currencySymbol}${roundedMin} / mo`
+    : `${countryData.currencySymbol}${roundedMin} - ${countryData.currencySymbol}${roundedMax} / mo`;
 
   return (
     <Card className="bg-white/5 border border-white/10 backdrop-blur-lg rounded-xl p-6 flex flex-col gap-4 w-full text-white">
@@ -19,7 +25,7 @@ const ResultCard: React.FC<ResultCardProps> = ({ countryData, suggestedPrice, re
           <span className="text-4xl">{countryData.flag}</span>
           <span className="font-semibold text-lg">{countryData.countryName}</span>
         </div>
-        <span className="font-bold text-2xl">{finalPrice}</span>
+        <span className="font-bold text-2xl text-right">{finalPrice}</span>
       </div>
       <p className="text-white/70 text-sm text-left">{reasoning}</p>
     </Card>

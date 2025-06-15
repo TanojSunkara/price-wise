@@ -32,7 +32,8 @@ const Results = ({ results }: { results: CalculatedResult[] }) => {
         <motion.div key={result.countryData.countryName} variants={itemVariants} className="w-full">
           <ResultCard 
             countryData={result.countryData} 
-            suggestedPrice={result.suggestedPrice}
+            suggestedPriceMin={result.suggestedPriceMin}
+            suggestedPriceMax={result.suggestedPriceMax}
             reasoning={result.reasoning}
           />
         </motion.div>
