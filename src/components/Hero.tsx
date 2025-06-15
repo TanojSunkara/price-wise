@@ -9,9 +9,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { countries, CountryData } from '@/data/countries';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 interface HeroProps {
-  onCalculate: (price: number, description: string, countries: CountryData[], baseCountryData?: CountryData) => void;
+  onCalculate: (price: number, description: string, countries: CountryData[], baseCountryData: CountryData | undefined, productCategory: string, productType: string) => void;
   isLoading: boolean;
   showResults: boolean;
   onReset: () => void;
@@ -25,6 +26,8 @@ const Hero: React.FC<HeroProps> = ({
 }) => {
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
+  const [productCategory, setProductCategory] = useState("");
+  const [productType, setProductType] = useState<"B2C" | "B2B" | "Both" | "">("");
   const [selectedCountries, setSelectedCountries] = useState<CountryData[]>([]);
   const [baseCountry, setBaseCountry] = useState<CountryData | null>(null);
   const [inputCurrency, setInputCurrency] = useState<CountryData>(() => countries.find(c => c.countryName === 'United States')!);
@@ -88,6 +91,18 @@ const Hero: React.FC<HeroProps> = ({
       setTimeout(() => setError(null), 500);
       return;
     }
+    
+    if (productCategory.trim() === '') {
+      setError("category");
+      setTimeout(() => setError(null), 500);
+      return;
+    }
+
+    if (!productType) {
+      setError("type");
+      setTimeout(() => setError(null), 500);
+      return;
+    }
 
     if (selectedCountries.length === 0) {
       setError("countries");
@@ -109,15 +124,19 @@ const Hero: React.FC<HeroProps> = ({
       description,
       price: priceValue,
       baseCountry: baseCountryData,
-      targetCountries: selectedCountries
+      targetCountries: selectedCountries,
+      productCategory,
+      productType
     });
 
-    onCalculate(priceValue, description, selectedCountries, baseCountryData);
+    onCalculate(priceValue, description, selectedCountries, baseCountryData, productCategory, productType);
   };
 
   const handleResetClick = () => {
     setPrice("");
     setDescription("");
+    setProductCategory("");
+    setProductType("");
     setSelectedCountries([]);
     setBaseCountry(null);
     setInputCurrency(() => countries.find(c => c.countryName === 'United States')!);
@@ -209,6 +228,39 @@ const Hero: React.FC<HeroProps> = ({
               disabled={isLoading || showResults}
             />
           </motion.div>
+
+          <div className="flex w-full gap-4">
+            <motion.div className="w-1/2" animate={error === 'category' ? 'show' : 'hidden'} variants={shakeVariants}>
+              <Label htmlFor="product-category" className="text-white font-normal text-left block mb-2">Product Category</Label>
+              <Input
+                id="product-category"
+                placeholder="e.g., SaaS, E-commerce"
+                value={productCategory}
+                onChange={(e) => setProductCategory(e.target.value)}
+                className="bg-white/5 border-white/20 text-white placeholder:text-gray-400 px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500 h-auto"
+                disabled={isLoading || showResults}
+              />
+            </motion.div>
+            <motion.div className="w-1/2 flex flex-col" animate={error === 'type' ? 'show' : 'hidden'} variants={shakeVariants}>
+              <Label className="text-white font-normal text-left block mb-2">Product Type</Label>
+              <div className="bg-white/5 border-white/20 text-white rounded-lg text-base h-full flex items-center justify-around px-5 py-2">
+                <RadioGroup value={productType} onValueChange={(value) => setProductType(value as any)} className="flex gap-x-3" disabled={isLoading || showResults}>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="B2C" id="r1" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r1" className="font-normal cursor-pointer text-sm">B2C</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="B2B" id="r2" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r2" className="font-normal cursor-pointer text-sm">B2B</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="Both" id="r3" className="text-purple-500 border-white/50 data-[state=checked]:border-purple-500 focus:ring-purple-500"/>
+                    <Label htmlFor="r3" className="font-normal cursor-pointer text-sm">Both</Label>
+                  </div>
+                </RadioGroup>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div animate={error === 'baseCountry' ? 'show' : 'hidden'} variants={shakeVariants}>
             <Popover>

@@ -19,13 +19,13 @@ const Index = () => {
   const [results, setResults] = useState<CalculatedResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleCalculate = async (price: number, description: string, selectedCountries: CountryData[], baseCountryData?: CountryData) => {
+  const handleCalculate = async (price: number, description: string, selectedCountries: CountryData[], baseCountryData: CountryData | undefined, productCategory: string, productType: string) => {
     setIsLoading(true);
     setShowResults(false);
     
     try {
       const promises = selectedCountries.map(country => 
-        getAiPriceSuggestion(description, price, country.countryName, baseCountryData)
+        getAiPriceSuggestion(description, price, country.countryName, baseCountryData, productCategory, productType)
           .then(suggestion => ({
             countryData: country,
             suggestedPriceMin: suggestion.suggested_price_min,

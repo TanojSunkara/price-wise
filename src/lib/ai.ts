@@ -19,11 +19,15 @@ export const getAiPriceSuggestion = async (
   productDescription: string,
   basePrice: number,
   countryName: string,
-  baseCountryData?: CountryData,
+  baseCountryData: CountryData | undefined,
+  productCategory: string,
+  productType: string
 ): Promise<AIPriceSuggestion> => {
   const baseContext = baseCountryData 
     ? `The base price is ${baseCountryData.currencySymbol}${basePrice} (${baseCountryData.currencyCode}) per month in ${baseCountryData.countryName}.`
     : `The base price in the US is $${basePrice} per month.`;
+
+  const productContext = `The product is in the '${productCategory}' category and is targeted towards ${productType} customers.`;
 
   const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
     method: "POST",
@@ -41,7 +45,7 @@ export const getAiPriceSuggestion = async (
         },
         {
           role: "user",
-          content: `Product: '${productDescription}'. ${baseContext} Recommend monthly price for ${countryName}. Consider market size, competition, tech adoption, and local business spending - not just PPP.`
+          content: `Product: '${productDescription}'. ${productContext} ${baseContext} Recommend monthly price for ${countryName}. Consider market size, competition, tech adoption, and local business spending - not just PPP.`
         }
       ]
     }),
