@@ -99,9 +99,14 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
     
     setError(null);
     
-    // If a specific base country is chosen, use it.
-    // Otherwise, use a representative country for the selected currency.
     const baseCountryData = baseCountry ?? countries.find(c => c.currencyCode === inputCurrency.currencyCode)!;
+
+    console.log("Calculating with the following data:", {
+      description,
+      price: priceValue,
+      baseCountry: baseCountryData,
+      targetCountries: selectedCountries,
+    });
 
     onCalculate(priceValue, description, selectedCountries, baseCountryData);
   };
@@ -177,12 +182,13 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="bg-white/5 border-white/20 text-white placeholder:text-gray-400 px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500 h-auto"
+              disabled={isLoading}
             />
           </motion.div>
 
           <motion.div animate={error === 'baseCountry' ? 'show' : 'hidden'} variants={shakeVariants}>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild disabled={isLoading}>
                 <Button
                   variant="outline"
                   role="combobox"
@@ -250,7 +256,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
 
           <motion.div animate={error === 'countries' ? 'show' : 'hidden'} variants={shakeVariants}>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild disabled={isLoading}>
                 <Button
                   variant="outline"
                   role="combobox"
@@ -379,6 +385,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                       }
                     }}
                     className="w-full bg-white/5 border-white/20 text-white placeholder:text-gray-400 h-auto px-5 py-4 pl-10 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500"
+                    disabled={isLoading}
                 />
               </div>
 
@@ -389,7 +396,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                 </div>
               ) : (
                 <Popover>
-                  <PopoverTrigger asChild>
+                  <PopoverTrigger asChild disabled={isLoading}>
                     <Button
                       variant="outline"
                       role="combobox"
@@ -448,7 +455,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
             disabled={isLoading}
             className="bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform duration-300 font-semibold px-8 py-4 rounded-lg text-lg w-full"
           >
-            {isLoading ? <Loader2 className="animate-spin" /> : "Calculate with AI"}
+            {isLoading ? <Loader2 className="animate-spin" /> : "Calculate"}
           </Button>
         </motion.div>
       </motion.div>
