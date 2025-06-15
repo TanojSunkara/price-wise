@@ -1,10 +1,13 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { Input } from "@/components/ui/input";
+import { motion, Variants } from "framer-motion";
 
-const Hero = () => {
-  const FADE_UP_ANIMATION_VARIANTS = {
+const Hero = ({ onCalculate }: { onCalculate: () => void }) => {
+  const [price, setPrice] = useState("");
+
+  const FADE_UP_ANIMATION_VARIANTS: Variants = {
     hidden: { opacity: 0, y: 10 },
     show: { opacity: 1, y: 0, transition: { type: "spring" } },
   };
@@ -37,10 +40,25 @@ const Hero = () => {
         >
           Stop guessing. Start growing. Our data-driven tool helps you set the perfect price for your SaaS in any market.
         </motion.p>
-        <motion.div variants={FADE_UP_ANIMATION_VARIANTS}>
-          <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold text-lg px-8 py-6 rounded-full hover:scale-105 transition-transform duration-300 shadow-lg shadow-purple-500/20">
-            Calculate My Price
-          </Button>
+        <motion.div 
+          variants={FADE_UP_ANIMATION_VARIANTS}
+          className="w-full max-w-md"
+        >
+          <div className="flex flex-row items-center gap-4">
+            <Input
+              type="text"
+              placeholder="Enter USD Price (e.g., 25)"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              className="flex-grow bg-white/5 border-white/20 text-white placeholder:text-gray-400 h-auto px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500"
+            />
+            <Button
+              onClick={onCalculate}
+              className="bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform duration-300 font-semibold px-8 py-4 rounded-lg"
+            >
+              Calculate
+            </Button>
+          </div>
         </motion.div>
       </motion.div>
     </main>
