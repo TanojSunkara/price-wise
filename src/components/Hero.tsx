@@ -169,7 +169,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
           className="max-w-2xl text-lg md:text-xl text-[#B3B3B3]"
           variants={FADE_UP_ANIMATION_VARIANTS}
         >
-          Stop guessing. Start growing. Our AI-powered tool helps you set the perfect price for your SaaS in any market.
+          Stop guessing. Start growing. Our tool helps you set the perfect price for your SaaS in any market.
         </motion.p>
         <motion.div 
           variants={FADE_UP_ANIMATION_VARIANTS}
@@ -400,7 +400,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                       className="justify-between bg-white/5 border-white/20 text-white hover:bg-white/10 hover:text-white h-auto px-3 py-4 rounded-lg text-base"
                     >
                         <span className="text-lg mr-2">{inputCurrency.flag}</span>
-                        <span>{inputCurrency.currencyCode}</span>
+                        <span>{inputCurrency.currencySymbol}</span>
                       <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
                   </PopoverTrigger>
