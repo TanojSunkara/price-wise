@@ -1,10 +1,10 @@
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion, Variants } from "framer-motion";
-import { Loader2, ChevronsUpDown } from 'lucide-react';
+import { Loader2, ChevronsUpDown, Search, X } from 'lucide-react';
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -20,6 +20,18 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
   const [description, setDescription] = useState("");
   const [selectedCountries, setSelectedCountries] = useState<CountryData[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredCountries = useMemo(() => {
+    if (!searchTerm.trim()) return countries;
+    
+    const term = searchTerm.toLowerCase();
+    return countries.filter(country => 
+      country.countryName.toLowerCase().includes(term) ||
+      country.currencyCode.toLowerCase().includes(term) ||
+      country.currencySymbol.toLowerCase().includes(term)
+    );
+  }, [searchTerm]);
 
   const handleCalculateClick = () => {
     const priceValue = Number(price);
@@ -41,6 +53,14 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
     
     setError(null);
     onCalculate(priceValue, description, selectedCountries);
+  };
+
+  const handleSelectAll = () => {
+    setSelectedCountries([...filteredCountries]);
+  };
+
+  const handleClearAll = () => {
+    setSelectedCountries([]);
   };
 
   const shakeVariants: Variants = {
@@ -111,30 +131,74 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-[--radix-popover-trigger-width] p-0 bg-background border-white/20 text-white backdrop-blur-lg">
-                <div className="p-2 space-y-1 max-h-60 overflow-y-auto">
-                  {countries.map((country) => (
-                    <div
-                      key={country.countryName}
-                      className="flex items-center space-x-2 p-2 rounded-md hover:bg-white/10"
+                <div className="p-3 border-b border-white/10">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                    <Input
+                      placeholder="Search countries or currencies..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10 pr-10 bg-white/5 border-white/20 text-white placeholder:text-gray-400 focus-visible:ring-1 focus-visible:ring-purple-500"
+                    />
+                    {searchTerm && (
+                      <button
+                        onClick={() => setSearchTerm("")}
+                        className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 hover:text-white"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex gap-2 mt-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleSelectAll}
+                      className="text-xs text-purple-300 hover:text-white hover:bg-white/10"
                     >
-                      <Checkbox
-                        id={country.countryName}
-                        checked={selectedCountries.some(c => c.countryName === country.countryName)}
-                        onCheckedChange={checked => {
-                            if (checked) {
-                                setSelectedCountries(prev => [...prev, country]);
-                            } else {
-                                setSelectedCountries(prev => prev.filter(c => c.countryName !== country.countryName));
-                            }
-                        }}
-                        className="border-white/50 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
-                      />
-                      <Label htmlFor={country.countryName} className="font-normal cursor-pointer w-full text-left flex items-center gap-2">
-                        <span className="text-lg">{country.flag}</span>
-                        <span>{country.countryName}</span>
-                      </Label>
+                      Select All ({filteredCountries.length})
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleClearAll}
+                      className="text-xs text-purple-300 hover:text-white hover:bg-white/10"
+                    >
+                      Clear All
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-2 space-y-1 max-h-60 overflow-y-auto">
+                  {filteredCountries.length === 0 ? (
+                    <div className="p-4 text-center text-gray-400">
+                      No countries found matching "{searchTerm}"
                     </div>
-                  ))}
+                  ) : (
+                    filteredCountries.map((country) => (
+                      <div
+                        key={country.countryName}
+                        className="flex items-center space-x-2 p-2 rounded-md hover:bg-white/10"
+                      >
+                        <Checkbox
+                          id={country.countryName}
+                          checked={selectedCountries.some(c => c.countryName === country.countryName)}
+                          onCheckedChange={checked => {
+                              if (checked) {
+                                  setSelectedCountries(prev => [...prev, country]);
+                              } else {
+                                  setSelectedCountries(prev => prev.filter(c => c.countryName !== country.countryName));
+                              }
+                          }}
+                          className="border-white/50 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
+                        />
+                        <Label htmlFor={country.countryName} className="font-normal cursor-pointer w-full text-left flex items-center gap-2">
+                          <span className="text-lg">{country.flag}</span>
+                          <span className="flex-1">{country.countryName}</span>
+                          <span className="text-xs text-gray-400">{country.currencyCode}</span>
+                        </Label>
+                      </div>
+                    ))
+                  )}
                 </div>
               </PopoverContent>
             </Popover>
