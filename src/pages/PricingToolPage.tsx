@@ -48,10 +48,20 @@ const Index = () => {
     }
   };
 
+  const handleReset = () => {
+    setShowResults(false);
+    setResults([]);
+  };
+
   return (
     <div className="w-full min-h-screen flex flex-col items-center">
       <Header />
-      <Hero onCalculate={handleCalculate} isLoading={isLoading} />
+      <Hero 
+        onCalculate={handleCalculate} 
+        isLoading={isLoading} 
+        showResults={showResults}
+        onReset={handleReset}
+      />
       {showResults && <Results results={results} />}
     </div>
   );

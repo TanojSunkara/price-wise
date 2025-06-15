@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion, Variants } from "framer-motion";
-import { Loader2, ChevronsUpDown, Search, X, HelpCircle } from 'lucide-react';
+import { Loader2, ChevronsUpDown, Search, X, HelpCircle, RotateCcw } from 'lucide-react';
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -13,9 +13,11 @@ import { countries, CountryData } from '@/data/countries';
 interface HeroProps {
   onCalculate: (price: number, description: string, countries: CountryData[], baseCountryData?: CountryData) => void;
   isLoading: boolean;
+  showResults: boolean;
+  onReset: () => void;
 }
 
-const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
+const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading, showResults, onReset }) => {
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [selectedCountries, setSelectedCountries] = useState<CountryData[]>([]);
@@ -111,6 +113,19 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
     onCalculate(priceValue, description, selectedCountries, baseCountryData);
   };
 
+  const handleResetClick = () => {
+    setPrice("");
+    setDescription("");
+    setSelectedCountries([]);
+    setBaseCountry(null);
+    setInputCurrency(() => countries.find(c => c.countryName === 'United States')!);
+    setError(null);
+    setSearchTerm("");
+    setBaseCountrySearchTerm("");
+    setCurrencySearchTerm("");
+    onReset();
+  };
+
   const handleSelectAll = () => {
     const availableCountries = filteredCountries.slice(0, 10);
     setSelectedCountries(availableCountries);
@@ -182,13 +197,13 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="bg-white/5 border-white/20 text-white placeholder:text-gray-400 px-5 py-4 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500 h-auto"
-              disabled={isLoading}
+              disabled={isLoading || showResults}
             />
           </motion.div>
 
           <motion.div animate={error === 'baseCountry' ? 'show' : 'hidden'} variants={shakeVariants}>
             <Popover>
-              <PopoverTrigger asChild disabled={isLoading}>
+              <PopoverTrigger asChild disabled={isLoading || showResults}>
                 <Button
                   variant="outline"
                   role="combobox"
@@ -256,7 +271,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
 
           <motion.div animate={error === 'countries' ? 'show' : 'hidden'} variants={shakeVariants}>
             <Popover>
-              <PopoverTrigger asChild disabled={isLoading}>
+              <PopoverTrigger asChild disabled={isLoading || showResults}>
                 <Button
                   variant="outline"
                   role="combobox"
@@ -385,7 +400,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                       }
                     }}
                     className="w-full bg-white/5 border-white/20 text-white placeholder:text-gray-400 h-auto px-5 py-4 pl-10 rounded-lg text-base focus-visible:ring-1 focus-visible:ring-purple-500"
-                    disabled={isLoading}
+                    disabled={isLoading || showResults}
                 />
               </div>
 
@@ -396,7 +411,7 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
                 </div>
               ) : (
                 <Popover>
-                  <PopoverTrigger asChild disabled={isLoading}>
+                  <PopoverTrigger asChild disabled={isLoading || showResults}>
                     <Button
                       variant="outline"
                       role="combobox"
@@ -450,13 +465,24 @@ const Hero: React.FC<HeroProps> = ({ onCalculate, isLoading }) => {
             </motion.div>
           </div>
           
-          <Button
-            onClick={handleCalculateClick}
-            disabled={isLoading}
-            className="bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform duration-300 font-semibold px-8 py-4 rounded-lg text-lg w-full"
-          >
-            {isLoading ? <Loader2 className="animate-spin" /> : "Calculate"}
-          </Button>
+          {showResults ? (
+            <Button
+              onClick={handleResetClick}
+              variant="outline"
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20 transition-colors font-semibold px-8 py-4 rounded-lg text-lg w-full"
+            >
+              <RotateCcw className="mr-2 h-5 w-5" />
+              Reset
+            </Button>
+          ) : (
+            <Button
+              onClick={handleCalculateClick}
+              disabled={isLoading}
+              className="bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform duration-300 font-semibold px-8 py-4 rounded-lg text-lg w-full"
+            >
+              {isLoading ? <Loader2 className="animate-spin" /> : "Calculate"}
+            </Button>
+          )}
         </motion.div>
       </motion.div>
     </main>
